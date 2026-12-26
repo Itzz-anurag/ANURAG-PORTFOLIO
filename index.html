@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  
+  <!-- SEO & Meta Tags -->
+  <title>Anurag Jha | Web, App & Game Developer</title>
+  <meta name="description" content="Portfolio of Anurag Jha — Web, App & Game Developer showcasing latest web platforms, mobile apps, interactive games, and physics simulations.">
+  <meta name="keywords" content="Anurag Jha, Web Developer, App Developer, Game Developer, Full Stack Developer, Software Engineer, AI Engineer, Portfolio, Patna, Bihar, India">
+  <link rel="canonical" href="https://itzz-anurag.netlify.app/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itzz-anurag.netlify.app/">
+  <meta property="og:title" content="Anurag Jha | Web, App & Game Developer">
+  <meta property="og:description" content="Explore Anurag Jha's latest projects across web development, mobile apps, and interactive games — featuring the Solar System Atomic Model.">
+  <meta property="og:image" content="https://itzz-anurag.netlify.app/assets/profile.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://itzz-anurag.netlify.app/">
+  <meta property="twitter:title" content="Anurag Jha | Web, App & Game Developer">
+  <meta property="twitter:description" content="Explore Anurag Jha's latest projects across web development, mobile apps, and interactive games — featuring the Solar System Atomic Model.">
+  <meta property="twitter:image" content="https://itzz-anurag.netlify.app/assets/profile.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CDNs for Libraries -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Circular Reading Progress Ring -->
+  <div class="reading-ring" id="reading-ring">
+    <svg viewBox="0 0 44 44">
+      <circle class="ring-bg" cx="22" cy="22" r="18"/>
+      <circle class="ring-fill" id="ring-fill" cx="22" cy="22" r="18"
+        stroke-dasharray="113.1" stroke-dashoffset="113.1"/>
+    </svg>
+    <span class="ring-pct" id="ring-pct">0%</span>
+  </div>
+
+  <!-- Floating Section Navigator -->
+  <nav class="section-nav" id="section-nav" aria-label="Section navigation">
+    <a href="#home" class="sec-nav-dot active" data-label="Home"></a>
+    <a href="#latest-projects" class="sec-nav-dot" data-label="Latest"></a>
+    <a href="#about" class="sec-nav-dot" data-label="About"></a>
+    <a href="#timeline" class="sec-nav-dot" data-label="Journey"></a>
+    <a href="#skills" class="sec-nav-dot" data-label="Skills"></a>
+    <a href="#services" class="sec-nav-dot" data-label="Services"></a>
+    <a href="#resume" class="sec-nav-dot" data-label="Resume"></a>
+    <a href="#projects" class="sec-nav-dot" data-label="Projects"></a>
+    <a href="#process" class="sec-nav-dot" data-label="Process"></a>
+    <a href="#github" class="sec-nav-dot" data-label="GitHub"></a>
+    <a href="#faq" class="sec-nav-dot" data-label="FAQ"></a>
+    <a href="#contact" class="sec-nav-dot" data-label="Contact"></a>
+  </nav>
+
+  <!-- Custom Cursor (Disabled on Mobile) -->
+  <div class="custom-cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Background Layer -->
+  <div class="bg-glow-layer">
+    <canvas id="constellation-canvas"></canvas>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">ANURAG</a>
+            <span class="availability-badge"><span class="avail-dot"></span><span class="avail-text">Available</span></span>
+      
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#latest-projects" class="nav-link">Latest</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- CTA Button & Mobile Menu Toggle -->
+      <div class="nav-actions">
+        <!-- Dark/Light Mode Toggle -->
+        <button class="dark-light-btn magnetic-btn" id="dark-light-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Light Mode">
+          <i data-lucide="sun"></i>
+        </button>
+        <!-- Audio Soundscape Toggle Widget -->
+        <button class="sound-toggle-btn magnetic-btn" id="sound-toggle-btn" aria-label="Toggle Sound Effects">
+          <i data-lucide="volume-x"></i>
+        </button>
+        <!-- Theme Accent Palette Widget -->
+        <div class="theme-widget" id="theme-widget">
+          <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Change Accent Color">
+            <i data-lucide="palette"></i>
+          </button>
+          <div class="theme-options hidden" id="theme-options">
+            <button class="theme-dot default active" data-theme="default" title="Cyber Violet"></button>
+            <button class="theme-dot emerald" data-theme="emerald" title="Emerald Mint"></button>
+            <button class="theme-dot amber" data-theme="amber" title="Golden Amber"></button>
+            <button class="theme-dot rose" data-theme="rose" title="Rose Crimson"></button>
+            <button class="theme-dot cyan" data-theme="cyan" title="Electric Cyan"></button>
+            <div class="custom-color-wrapper" title="Pick Custom Accent">
+              <input type="color" id="custom-color-picker" value="#7c3aed" aria-label="Pick Custom Color">
+            </div>
+            <div class="bg-mode-divider"></div>
+            <button class="bg-mode-btn active" data-bg-mode="constellation" title="Constellation Grid"><i data-lucide="share-2"></i></button>
+            <button class="bg-mode-btn" data-bg-mode="starfield" title="Starfield Warp"><i data-lucide="sparkles"></i></button>
+            <button class="bg-mode-btn" data-bg-mode="gravity" title="Gravity Orbs"><i data-lucide="orbit"></i></button>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-nav">Hire Me</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <span class="bar bar-top"></span>
+          <span class="bar bar-mid"></span>
+          <span class="bar bar-bot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer">
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#latest-projects" class="mobile-nav-link">Latest</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#skills" class="mobile-nav-link">Skills</a>
+      <a href="#services" class="mobile-nav-link">Services</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+      <a href="#contact" class="btn btn-mobile-hire">Hire Me</a>
+    </nav>
+  </div>
+
+  <main class="content-wrapper">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="container hero-container">
+        <!-- Hero Text Content -->
+        <div class="hero-left-content">
+          <div class="hero-greeting-badge">
+            <span class="badge-text">HELLO THERE 👋</span>
+          </div>
+          
+          <h1 class="hero-title">
+            I'm <span class="accent-text gradient-purple">Anurag Jha</span>
+          </h1>
+          
+          <h2 class="hero-subtitle">
+            <span class="typewriter-prefix"></span><span class="typewriter-text" id="typewriter-text">Web, App &amp; Game Developer</span><span class="typewriter-cursor">|</span>
+          </h2>
+          
+          <p class="hero-description">
+            I build modern web applications, cross-platform mobile apps, and interactive games — all showcased together in one place with clean architecture and smooth UI.
+          </p>
+
+          <!-- Interactive Discipline Pills (jump & filter Latest Projects) -->
+          <div class="hero-disciplines" aria-label="Core disciplines">
+            <button type="button" class="discipline-pill" data-jump-filter="web">
+              <i data-lucide="globe"></i>
+              <span>Web Dev</span>
+            </button>
+            <button type="button" class="discipline-pill" data-jump-filter="app">
+              <i data-lucide="smartphone"></i>
+              <span>App Dev</span>
+            </button>
+            <button type="button" class="discipline-pill" data-jump-filter="game">
+              <i data-lucide="gamepad-2"></i>
+              <span>Game Dev</span>
+            </button>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#latest-projects" class="btn btn-primary magnetic-btn">Latest Projects</a>
+            <button class="btn btn-tertiary magnetic-btn" id="terminal-trigger-btn">
+              <i data-lucide="terminal"></i> Developer CLI
+            </button>
+            <a href="#contact" class="btn btn-secondary magnetic-btn">Contact Me</a>
+          </div>
+
+          <div class="hero-socials">
+            <span class="socials-label">FIND ME ON:</span>
+            <div class="social-icons-row">
+              <a href="https://github.com/Itzz-anurag" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub Profile">
+                <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/anurag-jha-901b63313/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn Profile">
+                <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="https://www.instagram.com/_itz_anshu.07" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram Profile">
+                <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="mailto:akrajjha@gmail.com" class="social-icon-btn" aria-label="Email Anurag">
+                <i data-lucide="mail"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Graphic Content -->
+        <div class="hero-right-content">
+          <div class="profile-image-wrapper">
+            <div class="profile-vertical-text">ANURAG JHA</div>
+            <div class="profile-glow"></div>
+            <!-- Animated Ring Border -->
+            <div class="profile-ring-border"></div>
+            <div class="profile-image-mask">
+              <img src="assets/profile.png" alt="Anurag Jha Portrait" class="profile-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST PROJECTS SPOTLIGHT (TOP-OF-PAGE HUB) -->
+    <section id="latest-projects" class="latest-projects-section">
+      <div class="container">
+        <div class="latest-header-row">
+          <div class="latest-title-group">
+            <span class="latest-live-badge"><span class="avail-dot"></span>LATEST RELEASES</span>
+            <h2 class="latest-heading">Fresh Builds &amp; Project Hub</h2>
+            <p class="latest-subtext">All my latest Web, App &amp; Game projects right up top — no endless scrolling needed.</p>
+          </div>
+          <a href="#projects" class="latest-view-all-link">
+            <span>Full Showcase</span>
+            <i data-lucide="arrow-down-right"></i>
+          </a>
+        </div>
+
+        <!-- Instant Category Filter Strip -->
+        <div class="latest-filter-bar" id="latest-filter-bar">
+          <button type="button" class="latest-filter-btn active" data-latest-filter="all">All <span class="filter-count" data-count-for="all">0</span></button>
+          <button type="button" class="latest-filter-btn" data-latest-filter="web"><i data-lucide="globe"></i> Web <span class="filter-count" data-count-for="web">0</span></button>
+          <button type="button" class="latest-filter-btn" data-latest-filter="app"><i data-lucide="smartphone"></i> App <span class="filter-count" data-count-for="app">0</span></button>
+          <button type="button" class="latest-filter-btn" data-latest-filter="game"><i data-lucide="gamepad-2"></i> Game <span class="filter-count" data-count-for="game">0</span></button>
+          <button type="button" class="latest-filter-btn" data-latest-filter="physics"><i data-lucide="atom"></i> Physics <span class="filter-count" data-count-for="physics">0</span></button>
+        </div>
+
+        <!-- Dynamically populated from projects-data.js -->
+        <div class="latest-projects-grid" id="latest-projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">ABOUT ME</span>
+          <h2 class="section-title-large">Turning Ideas Into Working Web, App &amp; Game Projects.</h2>
+        </div>
+        
+        <div class="about-grid">
+          <!-- Text Description Side -->
+          <div class="about-text-content">
+            <p class="about-p">
+              I'm Anurag, a Web, App &amp; Game Developer from Patna who likes building useful web tools, mobile apps, and interactive simulations from scratch.
+            </p>
+            <p class="about-p">
+              This portfolio is my central project hub — where every new idea I turn into a working product lives together. I love clean code, responsive design, smooth game loops, and solving real-world problems.
+            </p>
+            <p class="about-p font-highlight">
+              My long-term goal is to become a Software Engineer and AI Engineer while creating products and games that people genuinely love using.
+            </p>
+            <div class="currently-learning-box">
+              <span class="learning-label"><span class="learning-dot"></span> Currently Learning</span>
+              <div class="learning-pills">
+                <span class="learning-pill">React &amp; Next.js</span>
+                <span class="learning-pill">Python</span>
+                <span class="learning-pill">AI Basics</span>
+                <span class="learning-pill">App Dev</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Details Cards Grid -->
+          <div class="about-cards-grid">
+            <div class="about-card">
+              <div class="about-card-icon"><i data-lucide="user"></i></div>
+              <div class="about-card-title">Name</div>
+              <div class="about-card-val">Anurag Jha</div>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-icon"><i data-lucide="map-pin"></i></div>
+              <div class="about-card-title">Location</div>
+              <div class="about-card-val">Patna, Bihar, India</div>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-icon"><i data-lucide="graduation-cap"></i></div>
+              <div class="about-card-title">Education</div>
+              <div class="about-card-val">12th Science (PCM)</div>
+              <div class="about-card-sub">CBSE | Vaishali Central Public School</div>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-icon"><i data-lucide="award"></i></div>
+              <div class="about-card-title">Experience</div>
+              <div class="about-card-val">Fresher</div>
+              <div class="about-card-sub">Open for Internship & Freelance</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Developer Code Terminal -->
+        <div class="interactive-code-box">
+          <div class="code-box-header">
+            <div class="code-box-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="code-box-tabs">
+              <button class="code-tab-btn active" data-tab="js">developer.js</button>
+              <button class="code-tab-btn" data-tab="skills">skills.json</button>
+              <button class="code-tab-btn" data-tab="goals">vision.ts</button>
+            </div>
+            <button class="code-copy-btn" id="code-copy-btn" title="Copy Code Snippet">
+              <i data-lucide="copy"></i> <span>Copy</span>
+            </button>
+          </div>
+          <div class="code-box-body">
+            <pre class="code-content active" id="code-tab-js"><code><span class="c-kw">const</span> <span class="c-var">developer</span> = {
+  <span class="c-prop">name</span>: <span class="c-str">"Anurag Jha"</span>,
+  <span class="c-prop">role</span>: <span class="c-str">"Web, App &amp; Game Developer"</span>,
+  <span class="c-prop">domains</span>: [<span class="c-str">"Web Platforms"</span>, <span class="c-str">"Mobile Apps"</span>, <span class="c-str">"2D/3D Games"</span>],
+  <span class="c-prop">status</span>: <span class="c-str">"Shipping Projects &amp; Open to Work"</span>,
+  <span class="c-func">build</span>() {
+    <span class="c-kw">return</span> <span class="c-str">"Turning ideas into web apps, mobile apps &amp; games."</span>;
+  }
+};</code></pre>
+            <pre class="code-content" id="code-tab-skills"><code>{
+  <span class="c-prop">"web"</span>: [<span class="c-str">"HTML5"</span>, <span class="c-str">"CSS3"</span>, <span class="c-str">"JavaScript ES6+"</span>, <span class="c-str">"Tailwind"</span>, <span class="c-str">"Node.js"</span>],
+  <span class="c-prop">"app"</span>: [<span class="c-str">"Mobile UI"</span>, <span class="c-str">"Cross-Platform Apps"</span>, <span class="c-str">"PWA"</span>, <span class="c-str">"REST APIs"</span>],
+  <span class="c-prop">"game"</span>: [<span class="c-str">"Game Logic"</span>, <span class="c-str">"HTML5 Canvas"</span>, <span class="c-str">"Physics Sims"</span>, <span class="c-str">"Interactive Loops"</span>],
+  <span class="c-prop">"workflow"</span>: [<span class="c-str">"Git"</span>, <span class="c-str">"GitHub"</span>, <span class="c-str">"VS Code"</span>, <span class="c-str">"Figma"</span>]
+}</code></pre>
+            <pre class="code-content" id="code-tab-goals"><code><span class="c-kw">interface</span> <span class="c-var">FutureRoadmap</span> {
+  <span class="c-prop">specialization</span>: <span class="c-str">"Software Engineering & AI Integration"</span>;
+  <span class="c-prop">availability</span>: <span class="c-kw">true</span>;
+  <span class="c-prop">goal</span>: <span class="c-str">"Build fast, useful apps and games people actually use"</span>;
+}</code></pre>
+          </div>
+        </div>
+        
+        <!-- Achievements Sub-section -->
+        <div class="achievements-wrapper" style="margin-top: 64px; border-top: 1px solid var(--border-color); padding-top: 48px;">
+          <h3 class="card-subtitle-small" style="margin-bottom: 24px; display: flex; align-items: center; gap: 8px;"><i data-lucide="trophy" class="icon-yellow" style="width: 20px; height: 20px;"></i> Unlocked Achievements</h3>
+          <div class="achievements-grid" id="achievements-grid">
+            <!-- Dynamically populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Animated Stats Counter -->
+        <div class="stats-counter-row" id="stats-counter-row">
+          <div class="stat-item">
+            <div class="stat-icon-wrap"><i data-lucide="folder-open"></i></div>
+            <span class="stat-number" data-target="10">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Projects Built</span>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon-wrap"><i data-lucide="award"></i></div>
+            <span class="stat-number" data-target="5">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon-wrap"><i data-lucide="code-2"></i></div>
+            <span class="stat-number" data-target="3000">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Lines of Code</span>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon-wrap"><svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></div>
+            <span class="stat-number" data-target="4">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Open Source Repos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & ROADMAP TIMELINE SECTION (Animated Lightning Grid) -->
+    <section id="timeline" class="timeline-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">ROADMAP &amp; JOURNEY</span>
+          <h2 class="section-title-large">My Developer Journey</h2>
+          <p class="section-subtitle-text">A milestone-based progression of my learning, projects, certifications, and career evolution.</p>
+        </div>
+
+        <!-- Animated Electric Energy Rail -->
+        <div class="journey-energy-rail" aria-hidden="true">
+          <span class="journey-energy-beam"></span>
+          <span class="journey-energy-beam beam-2"></span>
+        </div>
+
+        <!-- Milestone Grid -->
+        <div class="timeline-container journey-grid">
+          <!-- Milestone 01 -->
+          <article class="timeline-item journey-card" style="--pulse-delay: 0s;">
+            <span class="journey-lightning-edge" aria-hidden="true"></span>
+            <div class="journey-card-top">
+              <div class="timeline-dot journey-icon-box">
+                <i data-lucide="graduation-cap"></i>
+              </div>
+              <div class="journey-step-meta">
+                <span class="journey-step-num">01</span>
+                <span class="timeline-date">2024 - 2025</span>
+              </div>
+            </div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Higher Secondary Education (12th PCM)</h3>
+              <span class="timeline-org">CBSE | VCPS, Vaishali</span>
+              <p class="timeline-desc">Completed 12th Science with Physics, Chemistry, and Mathematics (PCM). Built strong analytical problem-solving and algorithmic logic skills.</p>
+            </div>
+            <div class="journey-card-footer">
+              <span class="journey-status-pill completed"><i data-lucide="check-circle-2"></i> Completed</span>
+            </div>
+          </article>
+
+          <!-- Milestone 02 -->
+          <article class="timeline-item journey-card" style="--pulse-delay: 0.7s;">
+            <span class="journey-lightning-edge" aria-hidden="true"></span>
+            <div class="journey-card-top">
+              <div class="timeline-dot journey-icon-box">
+                <i data-lucide="code-2"></i>
+              </div>
+              <div class="journey-step-meta">
+                <span class="journey-step-num">02</span>
+                <span class="timeline-date">2025</span>
+              </div>
+            </div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Self-Taught Web Development &amp; Frontend Mastery</h3>
+              <span class="timeline-org">Independent Learning &amp; Projects</span>
+              <p class="timeline-desc">Learned HTML5, CSS3, ES6+ JavaScript, responsive layouts, Flexbox/Grid, and GSAP animations by building real UI projects.</p>
+            </div>
+            <div class="journey-card-footer">
+              <span class="journey-status-pill completed"><i data-lucide="check-circle-2"></i> Completed</span>
+            </div>
+          </article>
+
+          <!-- Milestone 03 -->
+          <article class="timeline-item journey-card" style="--pulse-delay: 1.4s;">
+            <span class="journey-lightning-edge" aria-hidden="true"></span>
+            <div class="journey-card-top">
+              <div class="timeline-dot journey-icon-box">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="journey-step-meta">
+                <span class="journey-step-num">03</span>
+                <span class="timeline-date">July 2026</span>
+              </div>
+            </div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Full-Stack Development Certification</h3>
+              <span class="timeline-org">Simplilearn SkillUp</span>
+              <p class="timeline-desc">Earned verified credentials in Full-Stack Development 101, learning server logic, API integration, client architecture, and node workflows.</p>
+            </div>
+            <div class="journey-card-footer">
+              <span class="journey-status-pill completed"><i data-lucide="badge-check"></i> Certified</span>
+            </div>
+          </article>
+
+          <!-- Milestone 04 -->
+          <article class="timeline-item journey-card" style="--pulse-delay: 2.1s;">
+            <span class="journey-lightning-edge" aria-hidden="true"></span>
+            <div class="journey-card-top">
+              <div class="timeline-dot journey-icon-box">
+                <i data-lucide="rocket"></i>
+              </div>
+              <div class="journey-step-meta">
+                <span class="journey-step-num">04</span>
+                <span class="timeline-date">2026 - Present</span>
+              </div>
+            </div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Featured Projects &amp; Open Source</h3>
+              <span class="timeline-org">Solar Sim, CBT Platform, Calculator &amp; Games</span>
+              <p class="timeline-desc">Engineered full-scale interactive apps including the #1 Solar System Atomic Model, offline CBT exam suites, scientific calculators, and web games.</p>
+            </div>
+            <div class="journey-card-footer">
+              <span class="journey-status-pill active-pulse"><i data-lucide="zap"></i> In Progress</span>
+              <a href="#projects" class="journey-mini-link">View Builds <i data-lucide="arrow-up-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Milestone 05 (Wide Highlight Destination Card) -->
+          <article class="timeline-item journey-card milestone-future" style="--pulse-delay: 2.8s;">
+            <span class="journey-lightning-edge" aria-hidden="true"></span>
+            <div class="journey-card-top">
+              <div class="timeline-dot journey-icon-box future-icon">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <div class="journey-step-meta">
+                <span class="journey-step-num">05</span>
+                <span class="timeline-date">Future Goal</span>
+              </div>
+            </div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Software Engineer &amp; AI Engineer</h3>
+              <span class="timeline-org">Open for Remote Roles, Internships &amp; Collaborations</span>
+              <p class="timeline-desc">Working toward AI-integrated web apps, cross-platform mobile apps, interactive games, and backend systems that solve practical problems.</p>
+            </div>
+            <div class="journey-card-footer">
+              <span class="journey-status-pill future-pill"><span class="journey-live-dot"></span> Next Milestone</span>
+              <a href="#contact" class="journey-mini-link">Let's Connect <i data-lucide="arrow-up-right"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">MY SKILLS</span>
+          <h2 class="section-title-large">Technologies I Work With</h2>
+          <p class="section-subtitle-text">Tools and technologies I use regularly to build responsive web apps, mobile UIs, and interactive games.</p>
+          
+          <!-- Skill Filter & Instant Search Controls -->
+          <div class="skills-filter-bar">
+            <div class="skill-tabs-row">
+              <button class="skill-filter-btn active" data-skill-filter="all">All Skills</button>
+              <button class="skill-filter-btn" data-skill-filter="frontend">Frontend</button>
+              <button class="skill-filter-btn" data-skill-filter="backend">Backend &amp; API</button>
+              <button class="skill-filter-btn" data-skill-filter="app">App Dev</button>
+              <button class="skill-filter-btn" data-skill-filter="game">Game Dev</button>
+              <button class="skill-filter-btn" data-skill-filter="tools">Tools</button>
+            </div>
+            <div class="skills-search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="skills-search-input" placeholder="Search skills (e.g. CSS, Node)..." autocomplete="off">
+            </div>
+            <div class="layout-toggle-group">
+              <button class="layout-toggle-btn active" id="skills-layout-grid-btn" title="Grid Layout"><i data-lucide="layout-grid"></i></button>
+              <button class="layout-toggle-btn" id="skills-layout-list-btn" title="Compact List Layout"><i data-lucide="list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infinite Tech Stack Marquee -->
+        <div class="tech-marquee-wrapper">
+          <div class="tech-marquee-track">
+            <span class="marquee-item"><i data-lucide="code-2"></i> HTML5</span>
+            <span class="marquee-item"><i data-lucide="palette"></i> CSS3</span>
+            <span class="marquee-item"><i data-lucide="file-json"></i> JavaScript</span>
+            <span class="marquee-item"><i data-lucide="server"></i> Node.js</span>
+            <span class="marquee-item"><i data-lucide="git-branch"></i> Git</span>
+            <span class="marquee-item"><i data-lucide="pen-tool"></i> UI/UX</span>
+            <span class="marquee-item"><i data-lucide="smartphone"></i> Responsive</span>
+            <span class="marquee-item"><i data-lucide="webhook"></i> REST API</span>
+            <span class="marquee-item"><i data-lucide="code-2"></i> HTML5</span>
+            <span class="marquee-item"><i data-lucide="palette"></i> CSS3</span>
+            <span class="marquee-item"><i data-lucide="file-json"></i> JavaScript</span>
+            <span class="marquee-item"><i data-lucide="server"></i> Node.js</span>
+            <span class="marquee-item"><i data-lucide="git-branch"></i> Git</span>
+            <span class="marquee-item"><i data-lucide="pen-tool"></i> UI/UX</span>
+            <span class="marquee-item"><i data-lucide="smartphone"></i> Responsive</span>
+            <span class="marquee-item"><i data-lucide="webhook"></i> REST API</span>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill Card 1: HTML5 -->
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-card-icon">
+              <svg class="lucide icon-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2h17l-2 18-6.5 2-6.5-2z"/><path d="M16.5 7.5h-9l.5 4h8l-.5 4.5-3.5 1-3.5-1-.2-2"/></svg>
+            </div>
+            <h3 class="skill-card-name">HTML5</h3>
+            <p class="skill-card-desc">Semantic Markup, Accessibility, SEO Friendly</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 95%;"></div></div>
+          </div>
+
+          <!-- Skill Card 2: CSS3 -->
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-card-icon">
+              <svg class="lucide icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2h17l-2 18-6.5 2-6.5-2z"/><path d="M7.5 7.5h8.5l-.5 4.5h-7.5l.5 4 4.5 1.2 4.5-1.2.2-2"/></svg>
+            </div>
+            <h3 class="skill-card-name">CSS3 & Glassmorphism</h3>
+            <p class="skill-card-desc">Responsive Layouts, Flexbox, Grid, Custom Keyframes</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 92%;"></div></div>
+          </div>
+
+          <!-- Skill Card 3: JS -->
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-card-icon"><i data-lucide="file-json" class="icon-yellow"></i></div>
+            <h3 class="skill-card-name">JavaScript (ES6+)</h3>
+            <p class="skill-card-desc">DOM Manipulation, Asynchronous Logic, Fetch API, Canvas</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 90%;"></div></div>
+          </div>
+
+          <!-- Skill Card 4: Tailwind -->
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-card-icon"><i data-lucide="palette" class="icon-cyan"></i></div>
+            <h3 class="skill-card-name">Tailwind CSS</h3>
+            <p class="skill-card-desc">Utility-First CSS, Responsive Breakpoints, Dark Mode</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 88%;"></div></div>
+          </div>
+
+          <!-- Skill Card 5: Node.js -->
+          <div class="skill-card" data-category="backend">
+            <div class="skill-card-icon"><i data-lucide="server" class="icon-green"></i></div>
+            <h3 class="skill-card-name">Node.js</h3>
+            <p class="skill-card-desc">Backend Development, Express Servers, Server Scripting</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 82%;"></div></div>
+          </div>
+
+          <!-- Skill Card 6: REST API -->
+          <div class="skill-card" data-category="backend">
+            <div class="skill-card-icon"><i data-lucide="webhook" class="icon-purple"></i></div>
+            <h3 class="skill-card-name">REST API Integration</h3>
+            <p class="skill-card-desc">API requests, JSON handling, client-server integration</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 85%;"></div></div>
+          </div>
+
+          <!-- Skill Card 7: Git -->
+          <div class="skill-card" data-category="tools">
+            <div class="skill-card-icon"><i data-lucide="git-branch" class="icon-orange-red"></i></div>
+            <h3 class="skill-card-name">Git & Version Control</h3>
+            <p class="skill-card-desc">Branching Workflows, Stashing, Commit Management</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 88%;"></div></div>
+          </div>
+
+          <!-- Skill Card 8: GitHub -->
+          <div class="skill-card" data-category="tools">
+            <div class="skill-card-icon">
+              <svg class="lucide icon-white" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            </div>
+            <h3 class="skill-card-name">GitHub & Actions</h3>
+            <p class="skill-card-desc">Project Collaboration, Issue Tracking, CI/CD Deployments</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 86%;"></div></div>
+          </div>
+
+          <!-- Skill Card 9: UI/UX Design -->
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-card-icon">
+              <svg class="lucide icon-figma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 9h3.5a3.5 3.5 0 1 1-3.5 3.5V9z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/><path d="M5 18.5A3.5 3.5 0 0 1 8.5 15H12v3.5A3.5 3.5 0 0 1 8.5 22H8.5A3.5 3.5 0 0 1 5 18.5z"/></svg>
+            </div>
+            <h3 class="skill-card-name">UI/UX Prototyping</h3>
+            <p class="skill-card-desc">Wireframing, clean layouts, UI prototyping</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 85%;"></div></div>
+          </div>
+
+          <!-- Skill Card 10: Responsive Design -->
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-card-icon"><i data-lucide="smartphone" class="icon-teal"></i></div>
+            <h3 class="skill-card-name">Responsive Web Architecture</h3>
+            <p class="skill-card-desc">Fluid Breakpoints, Touch Compatibility, 4K Adaptability</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 96%;"></div></div>
+          </div>
+
+          <!-- Skill Card 11: Mobile App Development -->
+          <div class="skill-card" data-category="app">
+            <div class="skill-card-icon"><i data-lucide="tablet-smartphone" class="icon-cyan"></i></div>
+            <h3 class="skill-card-name">App Development</h3>
+            <p class="skill-card-desc">Cross-Platform Apps, PWAs, Touch-First Mobile UI &amp; Offline Sync</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 82%;"></div></div>
+          </div>
+
+          <!-- Skill Card 12: Game Development -->
+          <div class="skill-card" data-category="game">
+            <div class="skill-card-icon"><i data-lucide="gamepad-2" class="icon-purple"></i></div>
+            <h3 class="skill-card-name">Game Development</h3>
+            <p class="skill-card-desc">Game Loops, Canvas Rendering, Collision Logic &amp; Physics Sims</p>
+            <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 80%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Interactive Skill Radar Chart -->
+        <div class="skill-radar-wrapper">
+          <h3 class="card-subtitle-small" style="text-align: center; margin-bottom: 24px;"><i data-lucide="radar" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 6px;"></i>Skill Proficiency Radar</h3>
+          <canvas id="skill-radar-canvas" width="400" height="400"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">SERVICES</span>
+          <h2 class="section-title-large">What I Can Do</h2>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="terminal"></i></div>
+            <h3 class="service-title">Full Stack Web Development</h3>
+            <p class="service-desc">End-to-end web apps with clean frontend UI and Node.js backend logic.</p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="monitor"></i></div>
+            <h3 class="service-title">Frontend Development</h3>
+            <p class="service-desc">Responsive, fast-loading interfaces built for phones, tablets, and desktops.</p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="cpu"></i></div>
+            <h3 class="service-title">Backend Development</h3>
+            <p class="service-desc">Develop fast and secure backend architectures, database schemas, and REST APIs.</p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="smartphone-charging"></i></div>
+            <h3 class="service-title">Responsive Website Development</h3>
+            <p class="service-desc">Ensure your web platforms deliver a perfect user experience on every target device screen.</p>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="layout"></i></div>
+            <h3 class="service-title">Portfolio Website Development</h3>
+            <p class="service-desc">Design and code professional personal websites tailored to showcase work achievements.</p>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="rocket"></i></div>
+            <h3 class="service-title">Landing Page Development</h3>
+            <p class="service-desc">Create fast-loading, high-converting landing pages tailored to drive business metrics.</p>
+          </div>
+
+          <!-- Service 7 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="shopping-cart"></i></div>
+            <h3 class="service-title">E-Commerce Website Development</h3>
+            <p class="service-desc">Launch modern online stores complete with smooth shopping cart workflows and checkouts.</p>
+          </div>
+
+          <!-- Service 8 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="pen-tool"></i></div>
+            <h3 class="service-title">UI/UX Design</h3>
+            <p class="service-desc">User-focused wireframing and user experience mockups mapped out for high engagement.</p>
+          </div>
+
+          <!-- Service 9 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="link"></i></div>
+            <h3 class="service-title">API Integration</h3>
+            <p class="service-desc">Integrate secure third-party platforms, APIs, payment gateways, and backend endpoints.</p>
+          </div>
+
+          <!-- Service 10 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="settings"></i></div>
+            <h3 class="service-title">Website Maintenance</h3>
+            <p class="service-desc">Implement codebase updates, optimize visual assets, and improve performance scores.</p>
+          </div>
+
+          <!-- Service 11 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="globe"></i></div>
+            <h3 class="service-title">Custom Web Applications</h3>
+            <p class="service-desc">Build tailored, business-focused web solutions solving precise operational needs.</p>
+          </div>
+
+          <!-- Service 12 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="search"></i></div>
+            <h3 class="service-title">SEO Optimization</h3>
+            <p class="service-desc">Implement structural best practices, meta keywords, speed profiles, and tags.</p>
+          </div>
+
+          <!-- Service 13 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="tablet-smartphone"></i></div>
+            <h3 class="service-title">Mobile App Development</h3>
+            <p class="service-desc">Build smooth, responsive mobile apps and PWAs tailored for Android and cross-platform users.</p>
+          </div>
+
+          <!-- Service 14 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="gamepad-2"></i></div>
+            <h3 class="service-title">Game Development</h3>
+            <p class="service-desc">Create engaging 2D/3D browser games, strategy mechanics, and interactive game loops.</p>
+          </div>
+
+          <!-- Service 15 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="sparkles"></i></div>
+            <h3 class="service-title">Interactive Simulations</h3>
+            <p class="service-desc">Engineer physics visualizers, canvas experiences, and real-time animated web experiments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME SECTION -->
+    <section id="resume" class="resume-section">
+      <div class="container">
+        <div class="resume-wrapper">
+          <div class="resume-info">
+            <span class="section-label">RESUME</span>
+            <h2 class="section-title-large">Professional Resume</h2>
+            <p class="resume-description">
+              Download or preview my latest resume to learn more about my education, skills, certifications, and career objectives.
+            </p>
+            
+            <!-- Verified Certification Card -->
+            <div class="certification-badge-card">
+              <div class="cert-icon-wrapper">
+                <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div class="cert-info">
+                <span class="cert-badge">Simplilearn SkillUp Verified</span>
+                <h4 class="cert-title">Full-Stack Development 101</h4>
+                <p class="cert-meta">Issued: July 4, 2026 | Code: 10427985</p>
+              </div>
+              <a href="assets/certificate.png" target="_blank" class="btn btn-secondary cert-view-btn">View Image</a>
+            </div>
+
+            <div class="resume-actions" style="margin-top: 32px;">
+              <a href="resume.pdf" target="_blank" class="btn btn-primary magnetic-btn" id="preview-resume-btn">Preview Resume</a>
+              <a href="resume.pdf" download="Anurag_Jha_Resume.pdf" class="btn btn-secondary magnetic-btn">Download Resume</a>
+            </div>
+          </div>
+          <div class="resume-preview-card">
+            <div class="resume-card-header">
+              <div class="dots-row">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="resume-card-title">Anurag_Jha_CV.pdf</span>
+            </div>
+            <div class="resume-card-body">
+              <div class="resume-preview-header">
+                <h3 class="resume-preview-name">ANURAG JHA</h3>
+                <span class="resume-preview-role">Web, App &amp; Game Developer</span>
+              </div>
+              <div class="resume-preview-section">
+                <span class="resume-preview-sec-title">CAREER OBJECTIVE</span>
+                <p class="resume-preview-sec-text">A detail-oriented Full Stack Web Developer seeking to build fast, secure, and user-centric web applications.</p>
+              </div>
+              <div class="resume-preview-section">
+                <span class="resume-preview-sec-title">EDUCATION</span>
+                <p class="resume-preview-sec-subtitle">12th Science (PCM) | CBSE</p>
+                <p class="resume-preview-sec-text">Vaishali Central Public School</p>
+              </div>
+              <div class="resume-preview-section">
+                <span class="resume-preview-sec-title">PROJECTS &amp; CERTIFICATIONS</span>
+                <p class="resume-preview-sec-subtitle">Solar System Atomic Model (Best of All — 3D Sim)</p>
+                <p class="resume-preview-sec-subtitle">CBT Exam Platform (Offline-First Web App)</p>
+                <p class="resume-preview-sec-subtitle">Graphing Calculator &amp; Tic Tac Toe Game</p>
+                <p class="resume-preview-sec-subtitle">Full-Stack Development 101 (Simplilearn)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">PORTFOLIO</span>
+          <h2 class="section-title-large">Featured Projects</h2>
+          <p class="section-subtitle-text">A collection of practical projects focused on performance, user experience, clean architecture, and modern development.</p>
+          
+          <!-- Projects Filter Controls with Count Badges (counts auto-sync from projects-data.js) -->
+          <div class="projects-filter-bar" id="projects-filter-bar">
+            <button class="filter-btn active" data-filter="all">All Works <span class="filter-count" data-proj-count="all">4</span></button>
+            <button class="filter-btn" data-filter="web">Web <span class="filter-count" data-proj-count="web">2</span></button>
+            <button class="filter-btn" data-filter="app">App <span class="filter-count" data-proj-count="app">0</span></button>
+            <button class="filter-btn" data-filter="game">Game <span class="filter-count" data-proj-count="game">1</span></button>
+            <button class="filter-btn" data-filter="physics">Physics <span class="filter-count" data-proj-count="physics">1</span></button>
+          </div>
+        </div>
+
+        <!-- Best Project: Solar System Atomic Model -->
+        <div class="project-featured-card is-best-project" data-category="physics" id="best-project">
+          <!-- Best of All Ribbon -->
+          <div class="best-project-ribbon" aria-label="Best of All Project">
+            <i data-lucide="crown"></i>
+            <span>Best of All</span>
+            <span class="ribbon-sep">&bull;</span>
+            <span class="ribbon-sub">#1 Flagship</span>
+          </div>
+
+          <!-- Text Details -->
+          <div class="project-details">
+            <div class="best-project-meta-row">
+              <span class="project-tag best-tag">
+                <i data-lucide="trophy"></i>
+                <span>Best Project So Far</span>
+              </span>
+              <span class="best-rank-pill">
+                <i data-lucide="sparkles"></i>
+                <span>Top Creation</span>
+              </span>
+            </div>
+
+            <h3 class="project-title best-title">Solar System Atomic Model</h3>
+            <span class="project-subtitle">Interactive 3D Physics Simulation &mdash; Best Project So Far</span>
+            
+            <p class="project-desc">
+              My favourite build so far &mdash; an interactive 3D simulation mapping Bohr atomic shells and electron orbits like a planetary system. Runs smoothly with particle trails on both phones and desktops.
+            </p>
+
+            <div class="best-highlights-row">
+              <span class="best-highlight-chip"><i data-lucide="orbit"></i> 3D Orbit Engine</span>
+              <span class="best-highlight-chip"><i data-lucide="atom"></i> Quantum Shells</span>
+              <span class="best-highlight-chip"><i data-lucide="smartphone"></i> All-Screen Smooth</span>
+            </div>
+
+            <div class="project-tech-tags">
+              <span class="tech-tag"><svg class="tech-tag-icon icon-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>HTML5 Canvas</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-blue" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.9 21.2L12 24 3.4 21.2zM18.8 6H5.2l.4 4h12.4l-.4 4.3-5.6 1.5-5.6-1.5-.3-3.5H2.9L3.4 17l8.6 2.4 8.6-2.4.9-9.8z"/></svg>CSS3</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-yellow" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.268c-.175-1.127-.852-1.936-2.025-2.422-.72-.292-1.53-.42-2.373-.526-1.767-.215-2.69-.53-2.69-1.565 0-.757.64-1.185 1.547-1.185.83 0 1.442.344 1.767.973.16.315.22.846.22.846h2.72s-.056-1.474-.82-2.197c-.958-.93-2.493-1.286-3.886-1.286-2.316 0-3.81 1.258-3.81 3.25 0 2.21 1.705 2.925 3.985 3.314 1.488.257 2.373.402 2.373 1.287 0 .857-.76 1.23-1.63 1.23-1.253 0-1.97-.644-2.197-1.748-.06-.27-.06-.757-.06-.757h-2.825s.015 1.63.974 2.59c1.03.98 2.68 1.25 4.108 1.25 2.99 0 4.6-1.39 4.6-3.75zM12.02 12c-2.315 0-3.81 1.257-3.81 3.248 0 2.21 1.706 2.926 3.986 3.315 1.487.256 2.373.402 2.373 1.287 0 .856-.76 1.23-1.63 1.23-1.253 0-1.97-.645-2.197-1.748-.06-.27-.06-.757-.06-.757H7.85s.015 1.63.974 2.59c1.03.98 2.68 1.25 4.108 1.25 2.99 0 4.6-1.39 4.6-3.75 0-2.36-.61-3.75-3.6-3.75z"/></svg>JavaScript</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>GSAP Physics</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://atomic-model-omega.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary best-live-btn live-preview-btn magnetic-btn">
+                <i data-lucide="crown"></i>
+                <span>Open &amp; Try Now</span>
+              </a>
+              <button type="button" class="btn btn-secondary share-project-btn magnetic-btn" data-share-url="https://atomic-model-omega.vercel.app/" data-share-title="Solar System Atomic Model by Anurag Jha">
+                <i data-lucide="share-2"></i>
+                <span>Share Project</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Project Mockup Showcase -->
+          <div class="project-mockup-wrapper best-mockup-wrapper">
+            <div class="mockup-bg-glow best-mockup-glow"></div>
+            <div class="mockup-screen best-mockup-screen">
+              <span class="mockup-corner-badge"><i data-lucide="star"></i> Best of All</span>
+              <img src="assets/solar-system-mockup.jpg" alt="Solar System Atomic Model Mockup" class="mockup-img">
+              <div class="sandbox-overlay">
+                <button class="btn btn-primary sandbox-play-btn" data-url="https://atomic-model-omega.vercel.app/">
+                  <i data-lucide="play"></i> <span>Try Right Here</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alternate Featured Project Layout (Mockup Left, Details Right) -->
+        <div class="project-featured-card alternate" data-category="web">
+          <!-- Project Mockup Showcase -->
+          <div class="project-mockup-wrapper">
+            <div class="mockup-bg-glow"></div>
+            <div class="mockup-screen">
+              <img src="assets/cbt-mockup.jpg" alt="CBT Exam Platform Mockup" class="mockup-img" loading="lazy">
+              <div class="sandbox-overlay">
+                <button class="btn btn-primary sandbox-play-btn" data-url="https://exam-cbt.onrender.com/">
+                  <i data-lucide="play"></i> <span>Try Right Here</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text Details -->
+          <div class="project-details">
+            <span class="project-tag">Featured Project</span>
+            <h3 class="project-title">CBT Exam Platform</h3>
+            <span class="project-subtitle">Offline Computer Based Test Platform</span>
+            
+            <p class="project-desc">
+              An offline-first Computer Based Test platform designed to work smoothly on desktop, tablet, and mobile devices. The application focuses on modern UI, responsive layouts, offline accessibility, and PDF-based answer evaluation.
+            </p>
+
+            <div class="project-tech-tags">
+              <span class="tech-tag"><svg class="tech-tag-icon icon-orange" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.9 21.2L12 24 3.4 21.2zM18 6H6l.4 4h10.8l-.4 4.3-4.8 1.3-4.8-1.3-.3-3H2.9l.5 6 8.6 2.4 8.6-2.4.8-9.2z"/></svg>HTML5</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-blue" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.9 21.2L12 24 3.4 21.2zM18.8 6H5.2l.4 4h12.4l-.4 4.3-5.6 1.5-5.6-1.5-.3-3.5H2.9L3.4 17l8.6 2.4 8.6-2.4.9-9.8z"/></svg>CSS3</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-yellow" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.268c-.175-1.127-.852-1.936-2.025-2.422-.72-.292-1.53-.42-2.373-.526-1.767-.215-2.69-.53-2.69-1.565 0-.757.64-1.185 1.547-1.185.83 0 1.442.344 1.767.973.16.315.22.846.22.846h2.72s-.056-1.474-.82-2.197c-.958-.93-2.493-1.286-3.886-1.286-2.316 0-3.81 1.258-3.81 3.25 0 2.21 1.705 2.925 3.985 3.314 1.488.257 2.373.402 2.373 1.287 0 .857-.76 1.23-1.63 1.23-1.253 0-1.97-.644-2.197-1.748-.06-.27-.06-.757-.06-.757h-2.825s.015 1.63.974 2.59c1.03.98 2.68 1.25 4.108 1.25 2.99 0 4.6-1.39 4.6-3.75zM12.02 12c-2.315 0-3.81 1.257-3.81 3.248 0 2.21 1.706 2.926 3.986 3.315 1.487.256 2.373.402 2.373 1.287 0 .856-.76 1.23-1.63 1.23-1.253 0-1.97-.645-2.197-1.748-.06-.27-.06-.757-.06-.757H7.85s.015 1.63.974 2.59c1.03.98 2.68 1.25 4.108 1.25 2.99 0 4.6-1.39 4.6-3.75 0-2.36-.61-3.75-3.6-3.75z"/></svg>JavaScript</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-green" viewBox="0 0 24 24"><path d="M12 0L1.6 6v12L12 24l10.4-6V6L12 0zm0 18.5c-3.6 0-6.5-2.9-6.5-6.5S8.4 5.5 12 5.5s6.5 2.9 6.5 6.5-2.9 6.5-6.5 6.5z"/></svg>Node.js</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://exam-cbt.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary live-preview-btn magnetic-btn">
+                <span class="live-dot-wrapper">
+                  <span class="live-dot"></span>
+                  <span class="live-dot-pulse"></span>
+                </span>
+                <span>Open &amp; Use App</span>
+              </a>
+              <a href="https://github.com/Itzz-anurag/Exam-CBT-" target="_blank" rel="noopener noreferrer" class="btn btn-secondary github-repo-btn magnetic-btn">
+                <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                <span>GitHub Repository</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Project Layout (Desktop Left-Right, Stacks Mobile) -->
+        <div class="project-featured-card" data-category="web">
+          <!-- Text Details -->
+          <div class="project-details">
+            <span class="project-tag">Featured Project</span>
+            <h3 class="project-title">Graphing Calculator</h3>
+            <span class="project-subtitle">All-in-One Mathematics & Graphing Suite</span>
+            
+            <p class="project-desc">
+              A comprehensive scientific graphing calculator featuring standard mathematical equations, trigonometric functions, matrix operations, and live 2D function graphing. It supports advanced equations solving with interactive visualization.
+            </p>
+
+            <div class="project-tech-tags">
+              <span class="tech-tag"><svg class="tech-tag-icon icon-orange" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.9 21.2L12 24 3.4 21.2zM18 6H6l.4 4h10.8l-.4 4.3-4.8 1.3-4.8-1.3-.3-3H2.9l.5 6 8.6 2.4 8.6-2.4.8-9.2z"/></svg>HTML5</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-blue" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.9 21.2L12 24 3.4 21.2zM18.8 6H5.2l.4 4h12.4l-.4 4.3-5.6 1.5-5.6-1.5-.3-3.5H2.9L3.4 17l8.6 2.4 8.6-2.4.9-9.8z"/></svg>CSS3</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-yellow" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.268c-.175-1.127-.852-1.936-2.025-2.422-.72-.292-1.53-.42-2.373-.526-1.767-.215-2.69-.53-2.69-1.565 0-.757.64-1.185 1.547-1.185.83 0 1.442.344 1.767.973.16.315.22.846.22.846h2.72s-.056-1.474-.82-2.197c-.958-.93-2.493-1.286-3.886-1.286-2.316 0-3.81 1.258-3.81 3.25 0 2.21 1.705 2.925 3.985 3.314 1.488.257 2.373.402 2.373 1.287 0 .857-.76 1.23-1.63 1.23-1.253 0-1.97-.644-2.197-1.748-.06-.27-.06-.757-.06-.757h-2.825s.015 1.63.974 2.59c1.03.98 2.68 1.25 4.108 1.25 2.99 0 4.6-1.39 4.6-3.75zM12.02 12c-2.315 0-3.81 1.257-3.81 3.248 0 2.21 1.706 2.926 3.986 3.315 1.487.256 2.373.402 2.373 1.287 0 .856-.76 1.23-1.63 1.23-1.253 0-1.97-.645-2.197-1.748-.06-.27-.06-.757-.06-.757H7.85s.015 1.63.974 2.59c1.03.98 2.68 1.25 4.108 1.25 2.99 0 4.6-1.39 4.6-3.75 0-2.36-.61-3.75-3.6-3.75z"/></svg>JavaScript</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8V12l3 3"/></svg>Math.js</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://calculator-lovat-beta-37.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary live-preview-btn magnetic-btn">
+                <span class="live-dot-wrapper">
+                  <span class="live-dot"></span>
+                  <span class="live-dot-pulse"></span>
+                </span>
+                <span>Open &amp; Use App</span>
+              </a>
+              <a href="https://github.com/Itzz-anurag/CALCULATOR.git" target="_blank" rel="noopener noreferrer" class="btn btn-secondary github-repo-btn magnetic-btn">
+                <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                <span>GitHub Repository</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project Mockup Showcase -->
+          <div class="project-mockup-wrapper">
+            <div class="mockup-bg-glow"></div>
+            <div class="mockup-screen">
+              <img src="assets/calculator-mockup.jpg" alt="Scientific Graphing Calculator Mockup" class="mockup-img" loading="lazy">
+              <div class="sandbox-overlay">
+                <button class="btn btn-primary sandbox-play-btn" data-url="https://calculator-lovat-beta-37.vercel.app/">
+                  <i data-lucide="play"></i> <span>Try Right Here</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tic Tac Toe Game Project (Mockup Left, Details Right) -->
+        <div class="project-featured-card alternate" data-category="game">
+          <!-- Project Mockup Showcase -->
+          <div class="project-mockup-wrapper">
+            <div class="mockup-bg-glow"></div>
+            <div class="mockup-screen">
+              <img src="assets/tictactoe-mockup.jpg" alt="Tic Tac Toe Game Mockup" class="mockup-img" loading="lazy">
+              <div class="sandbox-overlay">
+                <button class="btn btn-primary sandbox-play-btn" data-url="https://tic-tac-toe-alpha-nine-11.vercel.app/">
+                  <i data-lucide="play"></i> <span>Play Right Here</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text Details -->
+          <div class="project-details">
+            <span class="project-tag">Featured Project</span>
+            <h3 class="project-title">Tic Tac Toe Game</h3>
+            <span class="project-subtitle">2-Player Interactive Strategy Game</span>
+            
+            <p class="project-desc">
+              A beautifully designed, feature-rich Tic Tac Toe game built with vanilla JavaScript. Features include smooth animations, score tracking for both players, win detection with highlighted winning cells, draw detection, and a fully responsive layout playable on any device.
+            </p>
+
+            <div class="project-tech-tags">
+              <span class="tech-tag"><svg class="tech-tag-icon icon-orange" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.9 21.2L12 24 3.4 21.2zM18 6H6l.4 4h10.8l-.4 4.3-4.8 1.3-4.8-1.3-.3-3H2.9l.5 6 8.6 2.4 8.6-2.4.8-9.2z"/></svg>HTML5</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-blue" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.9 21.2L12 24 3.4 21.2zM18.8 6H5.2l.4 4h12.4l-.4 4.3-5.6 1.5-5.6-1.5-.3-3.5H2.9L3.4 17l8.6 2.4 8.6-2.4.9-9.8z"/></svg>CSS3</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-yellow" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.268c-.175-1.127-.852-1.936-2.025-2.422-.72-.292-1.53-.42-2.373-.526-1.767-.215-2.69-.53-2.69-1.565 0-.757.64-1.185 1.547-1.185.83 0 1.442.344 1.767.973.16.315.22.846.22.846h2.72s-.056-1.474-.82-2.197c-.958-.93-2.493-1.286-3.886-1.286-2.316 0-3.81 1.258-3.81 3.25 0 2.21 1.705 2.925 3.985 3.314 1.488.257 2.373.402 2.373 1.287 0 .857-.76 1.23-1.63 1.23-1.253 0-1.97-.644-2.197-1.748-.06-.27-.06-.757-.06-.757h-2.825s.015 1.63.974 2.59c1.03.98 2.68 1.25 4.108 1.25 2.99 0 4.6-1.39 4.6-3.75zM12.02 12c-2.315 0-3.81 1.257-3.81 3.248 0 2.21 1.706 2.926 3.986 3.315 1.487.256 2.373.402 2.373 1.287 0 .856-.76 1.23-1.63 1.23-1.253 0-1.97-.645-2.197-1.748-.06-.27-.06-.757-.06-.757H7.85s.015 1.63.974 2.59c1.03.98 2.68 1.25 4.108 1.25 2.99 0 4.6-1.39 4.6-3.75 0-2.36-.61-3.75-3.6-3.75z"/></svg>JavaScript</span>
+              <span class="tech-tag"><svg class="tech-tag-icon icon-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>Game Logic</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://tic-tac-toe-alpha-nine-11.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary live-preview-btn magnetic-btn">
+                <span class="live-dot-wrapper">
+                  <span class="live-dot"></span>
+                  <span class="live-dot-pulse"></span>
+                </span>
+                <span>Play Game Now</span>
+              </a>
+              <a href="https://github.com/Itzz-anurag/Tic-Tac-Toe.git" target="_blank" rel="noopener noreferrer" class="btn btn-secondary github-repo-btn magnetic-btn">
+                <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                <span>GitHub Repository</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Extra Projects Grid (auto-populated from projects-data.js) -->
+        <div class="more-projects-grid" id="more-projects-grid"></div>
+
+        <!-- Coming Soon Teaser Card -->
+        <div class="coming-soon-card" data-category="coming-soon">
+          <div class="cs-glow"></div>
+          <div class="cs-content">
+            <!-- Floating Future Tech Stack Cloud -->
+            <div class="cs-tech-stack">
+              <div class="cs-tech-icon">
+                <i data-lucide="code" class="icon-cyan"></i>
+              </div>
+              <div class="cs-tech-icon">
+                <i data-lucide="cpu" class="icon-purple"></i>
+              </div>
+              <div class="cs-tech-icon">
+                <i data-lucide="database" class="icon-blue"></i>
+              </div>
+              <div class="cs-tech-icon">
+                <i data-lucide="globe" class="icon-green"></i>
+              </div>
+              <div class="cs-tech-icon">
+                <i data-lucide="terminal" class="icon-orange"></i>
+              </div>
+            </div>
+            
+            <h3 class="cs-title">More Amazing Projects Coming Soon</h3>
+            <p class="cs-desc">I'm currently working on multiple exciting projects which will be published here soon.</p>
+            <button class="btn btn-primary cs-btn" disabled>Stay Tuned</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW I WORK SECTION -->
+    <section id="process" class="process-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">COLLABORATION</span>
+          <h2 class="section-title-large">How I Work With You</h2>
+          <p class="section-subtitle-text">A simple, transparent 3-step process — from your idea to a fast, mobile-ready live product.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-card-head">
+              <span class="process-icon"><i data-lucide="message-square"></i></span>
+              <span class="process-num">01</span>
+            </div>
+            <h3 class="process-title">Idea &amp; Discussion</h3>
+            <p class="process-desc">Tell me what you need via WhatsApp, email, or the form below. We finalize goals, design vibe, features, and timeline clearly.</p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card-head">
+              <span class="process-icon"><i data-lucide="code-2"></i></span>
+              <span class="process-num">02</span>
+            </div>
+            <h3 class="process-title">Design &amp; Build</h3>
+            <p class="process-desc">I craft clean, responsive interfaces that load fast and run smoothly on phones, tablets, and laptops with regular progress updates.</p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card-head">
+              <span class="process-icon"><i data-lucide="rocket"></i></span>
+              <span class="process-num">03</span>
+            </div>
+            <h3 class="process-title">Launch &amp; Support</h3>
+            <p class="process-desc">Final testing across screen sizes, live deployment, source handoff, and quick post-launch support for any tweaks you need.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB ACTIVITY SECTION -->
+    <section id="github" class="github-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">OPEN SOURCE</span>
+          <h2 class="section-title-large">GitHub Activity</h2>
+        </div>
+
+        <!-- Github Grid Layout -->
+        <div class="github-grid">
+          <!-- Left: User Profile Stats -->
+          <div class="github-stats-card">
+            <div class="github-profile-header">
+              <div class="gh-avatar-wrapper">
+                <!-- Fallback Icon if avatar fails to load -->
+                <svg class="lucide gh-fallback-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                <img id="gh-avatar" src="" alt="Itzz-anurag GitHub Avatar" class="gh-avatar hidden">
+              </div>
+              <div class="gh-profile-info">
+                <h3 id="gh-name" class="gh-name">Anurag Jha</h3>
+                <a href="https://github.com/Itzz-anurag" target="_blank" rel="noopener noreferrer" class="gh-username">@Itzz-anurag</a>
+              </div>
+            </div>
+            
+            <div class="gh-stats-row">
+              <div class="gh-stat-box">
+                <span class="gh-stat-label">Repositories</span>
+                <span id="gh-repos-count" class="gh-stat-value">-</span>
+              </div>
+              <div class="gh-stat-box">
+                <span class="gh-stat-label">Followers</span>
+                <span id="gh-followers-count" class="gh-stat-value">-</span>
+              </div>
+              <div class="gh-stat-box">
+                <span class="gh-stat-label">Following</span>
+                <span id="gh-following-count" class="gh-stat-value">-</span>
+              </div>
+            </div>
+            
+            <div class="gh-bio-box">
+              <p id="gh-bio" class="gh-bio">Fetching bio...</p>
+            </div>
+
+            <!-- Code Language Distribution Bar -->
+            <div class="gh-lang-distribution">
+              <span class="gh-lang-title">Most Used Languages</span>
+              <div class="gh-lang-bar">
+                <span class="lang-seg js" style="width: 58%;" title="JavaScript 58%"></span>
+                <span class="lang-seg html" style="width: 22%;" title="HTML5 22%"></span>
+                <span class="lang-seg css" style="width: 14%;" title="CSS3 14%"></span>
+                <span class="lang-seg node" style="width: 6%;" title="Node.js 6%"></span>
+              </div>
+              <div class="gh-lang-legend">
+                <span class="legend-item"><span class="legend-dot js"></span> JavaScript 58%</span>
+                <span class="legend-item"><span class="legend-dot html"></span> HTML5 22%</span>
+                <span class="legend-item"><span class="legend-dot css"></span> CSS3 14%</span>
+                <span class="legend-item"><span class="legend-dot node"></span> Node.js 6%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual CSS Contribution Grid Fallback -->
+          <div class="github-contrib-card">
+            <h3 class="card-subtitle-small">Contribution Map</h3>
+            <div class="contrib-grid-wrapper">
+              <div class="contrib-grid" id="contrib-grid">
+                <!-- Dynamically generated or static preview grid -->
+              </div>
+            </div>
+            <div class="contrib-legend">
+              <span>Less</span>
+              <span class="legend-box lvl-0"></span>
+              <span class="legend-box lvl-1"></span>
+              <span class="legend-box lvl-2"></span>
+              <span class="legend-box lvl-3"></span>
+              <span class="legend-box lvl-4"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latest Repositories Sub-grid -->
+        <div class="github-repos-wrapper">
+          <h3 class="card-subtitle-small">Latest Repositories</h3>
+          <div class="repos-grid" id="repos-grid">
+            <!-- Repositories dynamically populated by app.js -->
+            <div class="repo-placeholder-card">
+              <div class="repo-header">
+                <i data-lucide="folder" class="repo-icon"></i>
+                <h4 class="repo-name">CBT-Exam-Platform</h4>
+              </div>
+              <p class="repo-desc">An offline-first Computer Based Test platform UI and server logic.</p>
+              <div class="repo-meta">
+                <span class="repo-lang"><span class="lang-dot purple"></span>JavaScript</span>
+              </div>
+            </div>
+
+            <div class="repo-placeholder-card">
+              <div class="repo-header">
+                <i data-lucide="folder" class="repo-icon"></i>
+                <h4 class="repo-name">portfolio-website</h4>
+              </div>
+              <p class="repo-desc">My personal portfolio website built with vanilla HTML, CSS, JavaScript, and GSAP.</p>
+              <div class="repo-meta">
+                <span class="repo-lang"><span class="lang-dot orange"></span>HTML / CSS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">FREQUENTLY ASKED</span>
+          <h2 class="section-title-large">Questions & Answers</h2>
+          <p class="section-subtitle-text">Quick answers to common questions recruiters and collaborators frequently ask.</p>
+        </div>
+
+        <div class="faq-grid" id="faq-accordion-group">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What is your core tech stack and specialization?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>I build across <strong>Web, Mobile Apps, and Games</strong>. On the web side, I specialize in HTML5, CSS3/Tailwind, JavaScript (ES6+), Node.js, and REST APIs. I also create cross-platform app experiences, PWAs, interactive Canvas/physics simulations, and engaging 2D/3D browser games.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Are you available for remote full-time, internship, or freelance work?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, absolutely! I am currently open and available for remote full-time positions, software engineering internships, and high-impact freelance web development projects worldwide.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do you guarantee responsive and glitch-free UI?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>I design with a mobile-first philosophy, utilizing fluid layout units, CSS Grid, Flexbox, touch-event haptics, and rigorous testing across diverse device viewports (from 320px mobile screens to 4K ultra-wide monitors).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can you build custom offline-first web applications?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! My featured CBT Exam Platform is specifically built offline-first, handling timer synchronization, client-side PDF answer generation, and localStorage state persistence without requiring constant internet access.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header-wrapper">
+          <span class="section-label">CONTACT</span>
+          <h2 class="section-title-large">Get In Touch</h2>
+          <p class="section-subtitle-text">Whether you have a freelance website, student/college project, interactive simulation, or internship opportunity — I'd love to hear from you.</p>
+          <div class="reply-time-badge">
+            <span class="avail-dot"></span>
+            <span>Usually replies within 2&ndash;4 hours &bull; Open for Remote &amp; Patna</span>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Contact Details Cards -->
+          <div class="contact-info-col">
+            <!-- 1-Click Direct WhatsApp Quick Chat Card -->
+            <a href="https://wa.me/917992451000?text=Hi%20Anurag,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" rel="noopener noreferrer" class="contact-card whatsapp-card">
+              <div class="contact-icon-wrapper whatsapp-icon"><i data-lucide="message-circle"></i></div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">WhatsApp Quick Chat</span>
+                <span class="contact-card-val">Direct Message Me</span>
+              </div>
+              <div class="contact-card-action">
+                <svg class="lucide arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+            </a>
+
+            <div class="contact-card email-copy-row">
+              <a href="mailto:akrajjha@gmail.com" class="email-card-link">
+                <div class="contact-icon-wrapper"><i data-lucide="mail"></i></div>
+                <div class="contact-card-info">
+                  <span class="contact-card-label">Email Me</span>
+                  <span class="contact-card-val">akrajjha@gmail.com</span>
+                </div>
+              </a>
+              <button type="button" class="copy-email-btn" id="copy-email-btn" data-email="akrajjha@gmail.com" aria-label="Copy Email Address" title="Copy Email">
+                <i data-lucide="copy"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <a href="https://maps.google.com/?q=Patna,Bihar,India" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-icon-wrapper"><i data-lucide="map-pin"></i></div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">My Location</span>
+                <span class="contact-card-val">Patna, Bihar, India</span>
+              </div>
+              <div class="contact-card-action">
+                <svg class="lucide arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/anurag-jha-901b63313/" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-icon-wrapper">
+                <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">LinkedIn</span>
+                <span class="contact-card-val">Anurag Jha</span>
+              </div>
+              <div class="contact-card-action">
+                <svg class="lucide arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/_itz_anshu.07" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-icon-wrapper">
+                <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </div>
+              <div class="contact-card-info">
+                <span class="contact-card-label">Instagram</span>
+                <span class="contact-card-val">@_itz_anshu.07</span>
+              </div>
+              <div class="contact-card-action">
+                <svg class="lucide arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+            </a>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-wrapper">
+            <!-- Netlify forms enabled. Fallback is Formspree redirect. -->
+            <form id="contact-form" name="portfolio-contact" method="POST" data-netlify="true" class="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" required placeholder="Name">
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" required placeholder="email@example.com">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required placeholder="Project Proposal / Job Opportunity">
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="6" required placeholder="Hi Anurag, I'd like to collaborate..."></textarea>
+              </div>
+
+              <!-- Form Messages -->
+              <div class="form-message success-message hidden">
+                <i data-lucide="check-circle"></i> Message sent successfully! I will get back to you shortly.
+              </div>
+              <div class="form-message error-message hidden">
+                <i data-lucide="alert-circle"></i> Failed to send message. Please try again or email directly.
+              </div>
+
+              <button type="submit" class="btn btn-primary form-submit-btn magnetic-btn">
+                <span>Send Message</span>
+                <i data-lucide="send" class="btn-send-icon"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-top-row">
+        <div class="footer-brand-col">
+          <a href="#home" class="footer-logo">ANURAG</a>
+          <p class="footer-bio-text">Web, App &amp; Game Developer building modern web platforms, mobile apps, and interactive games — all showcased in one project hub.</p>
+        </div>
+        <div class="footer-links-col">
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <h4 class="footer-col-title">Get In Touch</h4>
+          <p class="footer-contact-item"><i data-lucide="mail"></i> <a href="mailto:akrajjha@gmail.com">akrajjha@gmail.com</a></p>
+          <p class="footer-contact-item"><i data-lucide="message-circle"></i> <a href="https://wa.me/917992451000?text=Hi%20Anurag,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a></p>
+          <p class="footer-contact-item"><i data-lucide="map-pin"></i> <span>Patna, Bihar, India</span></p>
+          <div class="footer-social-links" style="margin-top: 16px;">
+            <a href="https://github.com/Itzz-anurag" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/anurag-jha-901b63313/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://www.instagram.com/_itz_anshu.07" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg class="lucide" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-divider"></div>
+      
+      <div class="footer-bottom-row">
+        <div class="footer-copyright-col">
+          <p class="footer-text">Designed & Developed by <span class="white-text">Anurag Jha</span></p>
+          <p class="footer-subtext">© 2026 All Rights Reserved.</p>
+        </div>
+        <button class="back-to-top-btn" id="back-to-top" aria-label="Back to Top">
+          <span>Back To Top</span>
+          <i data-lucide="arrow-up" class="top-arrow-icon"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Mobile Bottom Nav Dock -->
+  <div class="mobile-nav-dock" id="mobile-nav-dock">
+    <a href="#home" class="dock-item active" data-section="home" aria-label="Home">
+      <i data-lucide="home"></i>
+      <span class="dock-label">Home</span>
+    </a>
+    <a href="#about" class="dock-item" data-section="about" aria-label="About">
+      <i data-lucide="user"></i>
+      <span class="dock-label">About</span>
+    </a>
+    <a href="#projects" class="dock-item" data-section="projects" aria-label="Work">
+      <i data-lucide="briefcase"></i>
+      <span class="dock-label">Work</span>
+    </a>
+    <a href="#contact" class="dock-item" data-section="contact" aria-label="Contact">
+      <i data-lucide="mail"></i>
+      <span class="dock-label">Contact</span>
+    </a>
+    <button class="dock-item" id="dock-share-btn" aria-label="Share Portfolio">
+      <i data-lucide="share-2"></i>
+      <span class="dock-label">Share</span>
+    </button>
+  </div>
+
+  <!-- Terminal Trigger Button (Floating) -->
+  <button class="terminal-trigger-btn magnetic-btn" id="terminal-fab-btn" aria-label="Open Developer Console">
+    <i data-lucide="terminal"></i>
+  </button>
+
+  <!-- Developer Terminal Console Overlay -->
+  <div class="terminal-overlay hidden" id="terminal-overlay">
+    <div class="terminal-card">
+      <div class="terminal-card-header">
+        <div class="dots-row" id="terminal-dots">
+          <span class="dot red" id="terminal-close-dot"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="terminal-card-title">anurag@portfolio:~</span>
+        <button class="terminal-close-btn" id="terminal-close-btn" aria-label="Close Terminal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="terminal-card-body" id="terminal-body">
+        <div class="terminal-welcome">
+          <p class="term-green">====================================================</p>
+          <p class="term-bold">ANURAG JHA - PORTFOLIO INTERACTIVE DEVELOPER CONSOLE</p>
+          <p class="term-green">====================================================</p>
+          <p class="term-gray">Welcome! You can explore this website by typing command lines.</p>
+          <p class="term-gray">Type <span class="term-cyan">help</span> to view all available commands.</p>
+          <p class="term-gray">Press <span class="term-cyan">ESC</span> or click the Close dot to exit.</p>
+          <p class="term-green">----------------------------------------------------</p>
+        </div>
+        <div class="terminal-history" id="terminal-history"></div>
+        <div class="terminal-input-line">
+          <span class="terminal-prompt">anurag@portfolio:~$</span>
+          <input type="text" id="terminal-input" autocomplete="off" aria-label="Terminal Command Input">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Assistant Floating Toggle Button -->
+  <button class="ai-floating-btn magnetic-btn" id="ai-floating-btn" aria-label="Open AI Assistant">
+    <i data-lucide="bot"></i>
+    <span class="ai-pulse"></span>
+  </button>
+
+  <!-- AI Assistant Chat Panel Overlay -->
+  <div class="ai-chat-panel hidden" id="ai-chat-panel">
+    <div class="ai-chat-header">
+      <div class="ai-profile-row">
+        <div class="ai-avatar-glow">
+          <i data-lucide="bot"></i>
+        </div>
+        <div class="ai-status-col">
+          <span class="ai-name">Anurag's AI Agent</span>
+          <span class="ai-status"><span class="status-dot"></span> Online</span>
+        </div>
+      </div>
+      <button class="ai-close-btn" id="ai-close-btn" aria-label="Close Chat"><i data-lucide="x"></i></button>
+    </div>
+    <div class="ai-chat-body" id="ai-chat-body">
+      <div class="chat-bubble ai-msg">
+        <p>Hi there! 👋 I am Anurag's AI Assistant. Ask me anything about his Web, App &amp; Game projects, skills, background, or how to hire him!</p>
+      </div>
+      <div class="ai-prompt-chips">
+        <button class="prompt-chip" data-question="What are Anurag's core skills?">Core Skills</button>
+        <button class="prompt-chip" data-question="Show me his featured projects.">Featured Projects</button>
+        <button class="prompt-chip" data-question="How can I contact Anurag?">Contact Info</button>
+        <button class="prompt-chip" data-question="Tell me about his background.">Bio / Background</button>
+      </div>
+    </div>
+    <div class="ai-chat-footer">
+      <input type="text" id="ai-chat-input" placeholder="Type a message..." autocomplete="off" aria-label="AI Chat input">
+      <button id="ai-send-btn" aria-label="Send Message"><i data-lucide="send"></i></button>
+    </div>
+  </div>
+
+  <!-- Glassmorphic PDF Resume Modal -->
+  <div class="pdf-modal-overlay hidden" id="resume-modal">
+    <div class="pdf-modal-container">
+      <div class="pdf-modal-header">
+        <div class="pdf-modal-title">
+          <i data-lucide="file-text" class="icon-accent"></i>
+          <span>Anurag_Jha_CV.pdf</span>
+        </div>
+        <div class="pdf-modal-actions">
+          <a href="resume.pdf" download="Anurag_Jha_Resume.pdf" class="btn btn-secondary btn-sm" title="Download PDF">
+            <i data-lucide="download"></i> Download
+          </a>
+          <button class="pdf-modal-close" id="close-resume-modal" aria-label="Close Resume Preview">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+      <div class="pdf-modal-body">
+        <iframe src="resume.pdf" class="pdf-iframe" title="Anurag Jha Resume PDF Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gamified Achievement Toast Notification Container -->
+  <div class="achievement-toast-container" id="achievement-toast-container"></div>
+
+  <!-- Mobile Sticky Hire Me FAB -->
+  <a href="#contact" class="mobile-hire-fab" id="mobile-hire-fab">
+    <i data-lucide="briefcase"></i>
+    <span>Hire Me</span>
+  </a>
+
+  <!-- Centralized Projects List -->
+  <script src="projects-data.js?v=2.0"></script>
+
+  <!-- Main Script -->
+  <script src="app.js?v=2.0"></script>
+</body>
+</html>
